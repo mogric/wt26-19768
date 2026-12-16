@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Stanje resursa</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        .resurs {
+            border: 1px solid gray;
+            padding: 20px;
+            margin-bottom: 15px;
+            width: 300px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Stanje resursa</h1>
+
+    <div class="resurs">
+        <h2>Sala 1</h2>
+        <div id="sala1">Podaci nisu ucitani.</div>
+    </div>
+
+    <div class="resurs">
+        <h2>Sala 2</h2>
+        <div id="sala2">Podaci nisu ucitani.</div>
+    </div>
+
+    <button id="dugme" onclick="osvjezi()">
+        Osvjezi podatke
+    </button>
+
+    <script>
+
+        function osvjezi() {
+
+            let dugme = document.getElementById("dugme");
+
+            // Onemogucavanje dugmeta
+            dugme.disabled = true;
+
+            // Brojac zavrsenih zahtjeva
+            let zavrseni = 0;
+
+            // Prikaz statusa ucitavanja
+            document.getElementById("sala1").innerHTML =
+                "Ucitavanje...";
+
+            document.getElementById("sala2").innerHTML =
+                "Ucitavanje...";
+
+            // Funkcija koja prati zavrsetak zahtjeva
+            function zavrsiZahtjev() {
+
+                zavrseni++;
+
+                if (zavrseni == 2) {
+                    dugme.disabled = false;
+                }
+
+            }
+
+            // Prvi AJAX zahtjev
+            let ajax1 = new XMLHttpRequest();
+
+            ajax1.onreadystatechange = function() {
+
+                if (ajax1.readyState == 4) {
+
+                    if (ajax1.status == 200) {
+
+                        let podaci = JSON.parse(ajax1.responseText);
+
+                        document.getElementById("sala1").innerHTML =
+                            "Naziv: " + podaci.naziv +
+                            "<br>Slobodna mjesta: " +
+                            podaci.slobodnaMjesta;
+
+                    } else {
+
+                        document.getElementById("sala1").innerHTML =
+                            "Greska pri ucitavanju sale 1.";
+
+                    }
+
+                    zavrsiZahtjev();
+
+                }
+
+            };
+
+            ajax1.onerror = function() {
+
+                document.getElementById("sala1").innerHTML =
+                    "Greska u komunikaciji sa serverom.";
+
+                zavrsiZahtjev();
+
+            };
+
+            ajax1.open("GET", "/sala1", true);
+            ajax1.send();
+
+
+            // Drugi AJAX zahtjev
+            let ajax2 = new XMLHttpRequest();
+
+            ajax2.onreadystatechange = function() {
+
+                if (ajax2.readyState == 4) {
+
+                    if (ajax2.status == 200) {
+
+                        let podaci = JSON.parse(ajax2.responseText);
+
+                        document.getElementById("sala2").innerHTML =
+                            "Naziv: " + podaci.naziv +
+                            "<br>Slobodna mjesta: " +
+                            podaci.slobodnaMjesta;
+
+                    } else {
+
+                        document.getElementById("sala2").innerHTML =
+                            "Greska pri ucitavanju sale 2.";
+
+                    }
+
+                    zavrsiZahtjev();
+
+                }
+
+            };
+
+            ajax2.onerror = function() {
+
+                document.getElementById("sala2").innerHTML =
+                    "Greska u komunikaciji sa serverom.";
+
+                zavrsiZahtjev();
+
+            };
+
+            ajax2.open("GET", "/sala2", true);
+            ajax2.send();
+
+        }
+
+    </script>
+
+</body>
+</html>

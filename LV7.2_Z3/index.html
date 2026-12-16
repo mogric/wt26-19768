@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Pretraga kataloga</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .proizvod {
+            border: 1px solid gray;
+            padding: 12px;
+            margin: 10px 0;
+            width: 350px;
+        }
+
+        #rezultati {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Pretraga kataloga</h1>
+
+    <label>Naziv:</label>
+
+    <input
+        type="text"
+        id="naziv"
+        placeholder="Unesite naziv..."
+    >
+
+    <br><br>
+
+    <label>Kategorija:</label>
+
+    <select id="kategorija">
+
+        <option value="Sve">Sve</option>
+        <option value="Elektronika">Elektronika</option>
+        <option value="Odjeca">Odjeca</option>
+        <option value="Knjige">Knjige</option>
+
+    </select>
+
+    <br><br>
+
+    <button onclick="pretrazi()">
+        Pretrazi
+    </button>
+
+    <div id="rezultati"></div>
+
+    <script>
+
+        function pretrazi() {
+
+            // Uzimanje vrijednosti iz forme
+            let naziv = document.getElementById("naziv").value;
+
+            let kategorija =
+                document.getElementById("kategorija").value;
+
+            // Kodiranje parametara
+            naziv = encodeURIComponent(naziv);
+
+            kategorija = encodeURIComponent(kategorija);
+
+            // Prikaz poruke ucitavanja
+            document.getElementById("rezultati").innerHTML =
+                "Ucitavanje rezultata...";
+
+            // Kreiranje AJAX zahtjeva
+            let ajax = new XMLHttpRequest();
+
+            ajax.onreadystatechange = function() {
+
+                if (ajax.readyState == 4) {
+
+                    if (ajax.status == 200) {
+
+                        let podaci = JSON.parse(ajax.responseText);
+
+                        let html = "";
+
+                        if (podaci.length == 0) {
+
+                            html = "Nema pronadjenih rezultata.";
+
+                        } else {
+
+                            podaci.forEach(function(proizvod) {
+
+                                html += '<div class="proizvod">';
+
+                                html += '<h3>' +
+                                    proizvod.naziv + '</h3>';
+
+                                html += '<p>Kategorija: ' +
+                                    proizvod.kategorija + '</p>';
+
+                                html += '</div>';
+
+                            });
+
+                        }
+
+                        document.getElementById("rezultati").innerHTML =
+                            html;
+
+                    } else {
+
+                        document.getElementById("rezultati").innerHTML =
+                            "Greska pri pretrazivanju kataloga.";
+
+                    }
+
+                }
+
+            };
+
+            ajax.onerror = function() {
+
+                document.getElementById("rezultati").innerHTML =
+                    "Doslo je do greske u komunikaciji sa serverom.";
+
+            };
+
+            // Slanje GET zahtjeva sa query parametrima
+            ajax.open(
+                "GET",
+                "/pretraga?naziv=" + naziv +
+                "&kategorija=" + kategorija,
+                true
+            );
+
+            ajax.send();
+
+        }
+
+    </script>
+
+</body>
+</html>

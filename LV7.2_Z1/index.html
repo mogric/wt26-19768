@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>AJAX - Kartice</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        .meni {
+            display: flex;
+            gap: 10px;
+        }
+
+        .meni a {
+            padding: 12px 20px;
+            background-color: lightgray;
+            text-decoration: none;
+            color: black;
+            border-radius: 5px;
+        }
+
+        .meni a:hover {
+            background-color: lightblue;
+        }
+
+        #sadrzaj {
+            border: 1px solid gray;
+            padding: 20px;
+            margin-top: 15px;
+            min-height: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Moja web stranica</h1>
+
+    <div class="meni">
+        <a href="stranica1.html" onclick="ucitaj(event, 'stranica1.html')">
+            Stranica 1
+        </a>
+
+        <a href="stranica2.html" onclick="ucitaj(event, 'stranica2.html')">
+            Stranica 2
+        </a>
+
+        <a href="stranica3.html" onclick="ucitaj(event, 'stranica3.html')">
+            Stranica 3
+        </a>
+    </div>
+
+    <div id="sadrzaj">
+        Izaberite jednu od stranica.
+    </div>
+
+    <script>
+
+        function ucitaj(event, fajl) {
+
+            event.preventDefault();
+
+            let ajax = new XMLHttpRequest();
+
+            ajax.onreadystatechange = function() {
+
+                if (ajax.readyState == 4 && ajax.status == 200) {
+
+                    document.getElementById("sadrzaj").innerHTML =
+                        ajax.responseText;
+
+                }
+
+                if (ajax.readyState == 4 && ajax.status != 200) {
+
+                    document.getElementById("sadrzaj").innerHTML =
+                        "Greska pri ucitavanju stranice.";
+
+                }
+
+            };
+
+            ajax.open("GET", fajl, true);
+
+            ajax.send();
+
+        }
+
+    </script>
+
+</body>
+</html>

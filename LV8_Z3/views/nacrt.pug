@@ -1,0 +1,35 @@
+
+doctype html
+html(lang="bs")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Prijedlog aktivnosti
+        link(rel="stylesheet", href="/style.css")
+
+    body
+        h1 Kreiranje prijedloga aktivnosti
+
+        form#formaNacrta
+            label(for="naslov") Naslov aktivnosti:
+            input#naslov(type="text", name="naslov", required)
+
+            label(for="opis") Kratki opis:
+            textarea#opis(name="opis", required)
+
+            label(for="kategorija") Kategorija aktivnosti:
+            select#kategorija(name="kategorija", required)
+                option(value="") Odaberite kategoriju
+                option(value="Edukacija") Edukacija
+                option(value="Sport") Sport
+                option(value="Kultura") Kultura
+                option(value="Humanitarni rad") Humanitarni rad
+                option(value="Zabava") Zabava
+
+            button#sacuvaj(type="button") Sačuvaj nacrt
+            button#obrisi(type="button") Obriši nacrt
+
+        h2 Status
+        p#poruka Nema učitanog nacrta.
+
+        script(src="/ajax.js")

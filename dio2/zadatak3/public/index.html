@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Pregled evidencije</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid black; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+  <h1>Pregled evidencije</h1>
+  <p id="poruka">Učitavanje...</p>
+  <table id="tabela" hidden>
+    <thead>
+      <tr><th>Kategorija</th><th>Broj stavki</th><th>Zbir količina</th></tr>
+    </thead>
+    <tbody id="redovi"></tbody>
+  </table>
+
+  <script>
+    function dodajRed(vrijednosti) {
+      const red = document.createElement('tr');
+      vrijednosti.forEach((v) => {
+        const celija = document.createElement('td');
+        celija.textContent = v;
+        red.appendChild(celija);
+      });
+      document.getElementById('redovi').appendChild(red);
+    }
+
+    async function ucitaj() {
+      const poruka = document.getElementById('poruka');
+      try {
+        const odgovor = await fetch('/pregled');
+        const podaci = await odgovor.json();
+        if (podaci.poruka) {
+          poruka.textContent = podaci.poruka;
+          return;
+        }
+        podaci.kategorije.forEach((k) => dodajRed([k.kategorija, k.brojStavki, k.zbirKolicina]));
+        dodajRed(['UKUPNO', podaci.ukupnoStavki, podaci.ukupnaKolicina]);
+        document.getElementById('tabela').hidden = false;
+        poruka.textContent = '';
+      } catch (e) {
+        poruka.textContent = 'Server nije dostupan.';
+      }
+    }
+    ucitaj();
+  </script>
+</body>
+</html>

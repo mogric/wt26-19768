@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Zalihe</title>
+</head>
+<body>
+  <h1>Zalihe</h1>
+  <p>ID artikla: <input type="text" id="id" value="1"></p>
+  <p>Količina: <input type="text" id="kolicina" value="1"></p>
+  <button id="stanje">Pogledaj stanje</button>
+  <button id="izdaj">Izdaj</button>
+  <pre id="odgovor"></pre>
+
+  <script>
+    async function prikazi(url, opcije) {
+      const odgovor = await fetch(url, opcije);
+      const podaci = await odgovor.json();
+      document.getElementById('odgovor').textContent =
+        'Status ' + odgovor.status + '\n' + JSON.stringify(podaci, null, 2);
+    }
+
+    const vrijednost = (id) => document.getElementById(id).value;
+
+    document.getElementById('stanje').addEventListener('click', () => {
+      prikazi('/artikli/' + encodeURIComponent(vrijednost('id')));
+    });
+
+    document.getElementById('izdaj').addEventListener('click', () => {
+      prikazi('/izdaj', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: vrijednost('id'), kolicina: vrijednost('kolicina') })
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Napravio sam malu aplikaciju za zalihe gdje vidiš koliko nečega ima i možeš izdati koliko hoćeš, ako ima dovoljno. Stavio sam provjeru i u sami UPDATE da ne može otići u minus ako dvoje izdaju u isto vrijeme.

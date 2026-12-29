@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Prijave (početna verzija)</title>
+  <style>.skriveno { display: none; }</style>
+</head>
+<body>
+  <h1>Prijave (početna verzija)</h1>
+  <ul id="lista"></ul>
+
+  <script>
+    async function ucitaj() {
+      const lista = document.getElementById('lista');
+      try {
+        const odgovor = await fetch('/prijave');
+        if (!odgovor.ok) throw new Error();
+        const prijave = await odgovor.json();
+
+        prijave.forEach((p) => {
+          const stavka = document.createElement('li');
+          stavka.textContent = p.id + '. ' + p.naziv;
+          const skriveno = document.createElement('span');
+          skriveno.className = 'skriveno';
+          skriveno.textContent = ' ' + p.kontakt + ' ' + p.internaNapomena;
+          stavka.appendChild(skriveno);
+          lista.appendChild(stavka);
+        });
+      } catch (e) {
+        lista.textContent = 'Prijave nije moguće učitati.';
+      }
+    }
+    ucitaj();
+  </script>
+</body>
+</html>

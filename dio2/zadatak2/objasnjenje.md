@@ -1,0 +1,1 @@
+Ovo je javni spisak prijava gdje se kontakt i interna napomena ne smiju vidjeti. Prvo sam ih samo sakrio CSS-om (to je početna verzija), ali se i dalje vide kroz F12, pa sam onda iz baze uzeo samo id i naziv.

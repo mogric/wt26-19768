@@ -1,0 +1,16 @@
+{
+  "name": "wt-lv10",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "baza": "node baza.js",
+    "zadatak1": "node zadatak1/server.js",
+    "zadatak2-pocetni": "node zadatak2/server_pocetni.js",
+    "zadatak2": "node zadatak2/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.0",
+    "sequelize": "^6.37.0"
+  }
+}

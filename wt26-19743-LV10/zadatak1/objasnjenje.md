@@ -1,0 +1,1 @@
+Ovo je onaj zadatak sa zalihama od prošli put, samo sam ga prebacio na Sequelize. Napravio sam model Artikal i umjesto pisanja SQL upita koristim findByPk i update. Server prvo provjeri da li je unos dobar, da li artikal postoji i ima li ga dovoljno. Provjera zaliha je i dalje u samom update-u, tako da količina ne može u minus ni ako dvoje izdaju u isto vrijeme.

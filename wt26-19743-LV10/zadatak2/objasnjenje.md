@@ -1,0 +1,1 @@
+Javne prijave od prošli put, sad preko Sequelize-a. Napravio sam model Prijava i koristim findAll za spisak, a findByPk za jednu prijavu. U početnoj verziji se vuče sve iz baze pa se kontakt i napomena samo sakriju CSS-om, što nije dobro jer se vide kroz F12. U konačnoj verziji kroz attributes uzimam samo id i naziv, pa ostalo uopšte ne izlazi sa servera.
